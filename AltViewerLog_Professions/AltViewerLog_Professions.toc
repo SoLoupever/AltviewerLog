@@ -1,4 +1,4 @@
-## Interface: 120105
+## Interface: 120107
 ## Title: AltViewerLog |cff00ff00Professions|r
 ## Notes: Interface des métiers pour AltViewerLog (paliers, rangs, bois). Scan : ViewerLog_Professions ; housing : ViewerLog_Housing.
 ## Author: SoLoup_ever

@@ -1,4 +1,4 @@
-## Interface: 120105
+## Interface: 120107
 ## Title: AltViewerLog |cff4da6ffInventaire|r
 ## Notes: Vues d'inventaire pour AltViewerLog : personnages, sacs, banque, bataillon, équipement, recherche.
 ## Author: SoLoup_ever
