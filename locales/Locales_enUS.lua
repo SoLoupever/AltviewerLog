@@ -219,4 +219,29 @@ ns.locales["enUS"] = {
     WOOD_ITEM_251772 = "Ardenweald Wood",          -- Shadowlands
     WOOD_ITEM_251773 = "Dragon Pine Wood",         -- Dragonflight
     WOOD_ITEM_256963 = "Thalassian Wood",          -- Midnight
+
+    -- Vue Personnages
+    SETTINGS_CHARS_TITLE     = "Characters",
+    BTN_CHARS                = "Characters",
+    SORT_POP                 = "Show most populated realms at the top",
+    REALM_CHAR_COUNT         = "%d characters saved",
+    CHAR_LEVEL               = "Lvl %d",
+    CHAR_ILVL                = "ilvl %d",
+    PLAYED_LABEL             = "Time played: %s",
+    TIME_AGO_DH              = "%dd %dh ago",
+    TIME_AGO_HM              = "%dh %dm ago",
+    TIME_AGO_M               = "%dm ago",
+    TIME_DH                  = "%dd %dh",
+    TIME_HM                  = "%dh %dm",
+    TIME_M                   = "%dm",
+    REALM_MOVE_UP            = "Move realm up",
+    REALM_MOVE_DOWN          = "Move realm down",
+    REALM_COLLAPSE           = "Collapse this realm",
+    REALM_EXPAND             = "Expand this realm",
+    ONLINE                   = "Online",
+    RESTED_XP                = "Rested",
+    KEYSTONE_LABEL           = "Key: +%d",
+    CHAR_SEARCH_PLACEHOLDER  = "Search a character...",
+    CHAR_SEARCH_NONE         = "No character matches.",
+    CHARS_NO_DATA            = "No character data found.\nMake sure |cff00ff00ViewerLog|r|cffff9900 is active.",
 }

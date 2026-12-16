@@ -166,3 +166,6 @@ function ns.ShowBags(data, charName, realmName)
 
     ns.scrollChild:SetHeight(math.abs(baseY) + 50)
 end
+
+-- Clic sur une carte de la vue Personnages
+core.SetCharacterOpenHandler(ns.ShowBags)

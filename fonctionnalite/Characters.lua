@@ -1,5 +1,4 @@
 local addonName, ns = ...
-local core = ns.core
 
 local math_floor = math.floor
 
@@ -212,7 +211,7 @@ end
 
 -- Cache la barre quand une autre vue vide le contenu ; RefreshCharacterList
 -- lève ce drapeau le temps de son propre ClearContent pour la garder visible.
-core.RegisterContentCleaner(function()
+ns.RegisterContentCleaner(function()
     if ns._charSearchBox and not ns._charSearchRefreshing then
         ns._charSearchBox:Hide()
     end
@@ -255,6 +254,18 @@ local function MakeArrowButton(parent, anchor, offsetX, atlas, tipKey, onClick)
     btn:HookScript("OnLeave", GameTooltip_Hide)
     btn:SetScript("OnClick", onClick)
     return btn
+end
+
+-- Registre : modules tiers qui complètent une carte
+local cardDecorators = {}
+function ns.RegisterCardDecorator(fn)
+    cardDecorators[#cardDecorators + 1] = fn
+end
+
+-- Clic sur une carte : handler fourni par une dépendance (fn(data, char, realm))
+local openHandler
+function ns.SetCharacterOpenHandler(fn)
+    if type(fn) == "function" then openHandler = fn end
 end
 
 -- Remplit une carte personnage
@@ -320,6 +331,12 @@ local function FillCard(btn, rowW, offsetY, charName, realmName, data, isOnline)
         btn.restedText:Hide()
     end
 
+    -- Décorateurs externes (isolés par pcall)
+    for i = 1, #cardDecorators do
+        local ok, err = pcall(cardDecorators[i], btn, charName, realmName, data, isOnline)
+        if not ok then geterrorhandler()(err) end
+    end
+
     -- Or + temps joué
     btn.goldText:SetText(ns.FormatMoney((data and data.gold) or 0))
     local played = FormatTimePlayed((data and data.timePlayed) or nil)
@@ -342,7 +359,9 @@ local function FillCard(btn, rowW, offsetY, charName, realmName, data, isOnline)
     -- Click & hover
     btn._hover = false
     ns.Skin.Paint(btn)
-    btn:SetScript("OnClick", function() ns.ShowBags(data, charName, realmName) end)
+    btn:SetScript("OnClick", function()
+        if openHandler then openHandler(data, charName, realmName) end
+    end)
     btn:SetScript("OnEnter", function(s) s._hover = true;  ns.Skin.Paint(s) end)
     btn:SetScript("OnLeave", function(s) s._hover = false; ns.Skin.Paint(s) end)
 end
@@ -352,8 +371,8 @@ end
 -- ====================================================
 function ns.RefreshCharacterList()
     if not ns.scrollChild then return end
-    core.currentView = ns.RefreshCharacterList
-    core.currentViewIsBank = false
+    ns.currentView = ns.RefreshCharacterList
+    ns.currentViewIsBank = false
     -- Garde la barre de recherche visible pendant NOTRE ClearContent.
     ns._charSearchRefreshing = true
     ns.ClearContent()
@@ -527,17 +546,22 @@ end
 -- ENREGISTREMENT : bouton sidebar, vue d'accueil, rafraîchissements
 -- ====================================================
 local function RefreshIfListShown()
-    if core.mainFrame and core.mainFrame:IsShown()
-    and core.currentView == ns.RefreshCharacterList then
+    if ns.mainFrame and ns.mainFrame:IsShown()
+    and ns.currentView == ns.RefreshCharacterList then
         ns.RefreshCharacterList()
     end
 end
 
-ns.AddSidebarButton(11, "BTN_CHARS", function()
-    ns.activeFilterCat = nil
-    ns.RefreshCharacterList()
+local sideBtn = ns.RegisterSidebarButton(11, function(parent)
+    return CreateFrame("Button", nil, parent, "BackdropTemplate")
 end, ns.RefreshCharacterList)
-core.SetHomeView(ns.RefreshCharacterList)
+if sideBtn then
+    sideBtn:SetScript("OnClick", function()
+        ns.CloseAllPopups()
+        ns.RefreshCharacterList()
+    end)
+end
+ns.SetHomeView(ns.RefreshCharacterList)
 
 -- Callback ViewerLog (multi-listener ; repli single-listener pour les
 -- anciennes versions). Enregistré au login : l'API peut ne pas être
@@ -561,6 +585,7 @@ ev:SetScript("OnEvent", function(self, event)
         return
     end
     self:UnregisterEvent("PLAYER_LOGIN")
+    if sideBtn then sideBtn:SetText(ns.L("BTN_CHARS")) end
     RegisterProfCallback()
     -- ViewerLog scanne les métiers à +8 s : refresh à +10 s pour que
     -- les icônes de métiers apparaissent si la fenêtre est déjà ouverte.

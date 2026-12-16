@@ -222,6 +222,31 @@ ns.locales["frFR"] = {
     WOOD_ITEM_251772 = "Bois d'Arden",
     WOOD_ITEM_251773 = "Bois de pin-des-dragons",
     WOOD_ITEM_256963 = "Bois thalasséen",
+
+    -- Vue Personnages
+    SETTINGS_CHARS_TITLE     = "Personnages",
+    BTN_CHARS                = "Personnages",
+    SORT_POP                 = "Afficher les serveurs les plus peuplés en haut",
+    REALM_CHAR_COUNT         = "%d personnages enregistrés",
+    CHAR_LEVEL               = "Niv %d",
+    CHAR_ILVL                = "ilvl %d",
+    PLAYED_LABEL             = "Temps de jeu : %s",
+    TIME_AGO_DH              = "il y a %dj %dh",
+    TIME_AGO_HM              = "il y a %dh %dm",
+    TIME_AGO_M               = "il y a %dm",
+    TIME_DH                  = "%dj %dh",
+    TIME_HM                  = "%dh %dm",
+    TIME_M                   = "%dm",
+    REALM_MOVE_UP            = "Monter ce serveur",
+    REALM_MOVE_DOWN          = "Descendre ce serveur",
+    REALM_COLLAPSE           = "Replier ce serveur",
+    REALM_EXPAND             = "Déplier ce serveur",
+    ONLINE                   = "En ligne",
+    RESTED_XP                = "Repos",
+    KEYSTONE_LABEL           = "Clé : +%d",
+    CHAR_SEARCH_PLACEHOLDER  = "Rechercher un perso...",
+    CHAR_SEARCH_NONE         = "Aucun personnage ne correspond.",
+    CHARS_NO_DATA            = "Aucune donnée de personnage.\nAssurez-vous que |cff00ff00ViewerLog|r|cffff9900 est activé.",
 }
 
 -- ====================================================

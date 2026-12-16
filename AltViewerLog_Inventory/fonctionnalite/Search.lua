@@ -440,7 +440,10 @@ function ns.ShowSearch()
 end
 
 -- ── Enregistrement sidebar + fermeture des popups ─────────────────
-ns.AddSidebarButton(10, "BTN_SEARCH", function() ns.ShowSearch() end, ns.ShowSearch)
+ns.AddSidebarButton(10, "BTN_SEARCH", function()
+    ns.activeFilterCat = nil
+    ns.ShowSearch()
+end, ns.ShowSearch)
 
 -- Chaîné sur CloseModulePopups (sans écraser les handlers existants)
 local _prevModuleClose = core.CloseModulePopups

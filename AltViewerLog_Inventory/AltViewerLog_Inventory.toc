@@ -1,6 +1,6 @@
 ## Interface: 120107
 ## Title: AltViewerLog |cff4da6ffInventaire|r
-## Notes: Vues d'inventaire pour AltViewerLog : personnages, sacs, banque, bataillon, équipement, recherche.
+## Notes: Vues d'inventaire pour AltViewerLog : sacs, banque, bataillon, équipement, recherche.
 ## Author: SoLoup_ever
 ## RequiredDeps: AltViewerLog, ViewerLog
 ## Version: 1.0.0
@@ -30,8 +30,6 @@ views\Bags.lua
 views\Categories.lua
 
 ## ── FONCTIONNALITÉS ──────────────────────────────────────────────
-fonctionnalite\RealmToggle.lua
-fonctionnalite\Characters.lua
 fonctionnalite\Bank.lua
 fonctionnalite\Search.lua
 fonctionnalite\Warband.lua

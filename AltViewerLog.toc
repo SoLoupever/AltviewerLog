@@ -1,6 +1,6 @@
 ## Interface: 120107
 ## Title: AltViewerLog
-## Notes: Noyau AltViewerLog : fenêtre, thèmes, sidebar et services partagés (les vues sont fournies par les dépendances)
+## Notes: Noyau AltViewerLog : fenêtre, thèmes, sidebar et services partagés, vue Personnages (les autres vues sont fournies par les dépendances)
 ## Author: SoLoup_ever
 ## Version: 1.0.0
 ## IconTexture: Interface\AddOns\AltViewerLog\Logo_Alt.blp
@@ -46,3 +46,9 @@ ui\Sidebar.lua
 ui\ScrollArea.lua
 ui\Settings.lua
 ui\BottomBar.lua
+
+## ── PERSONNAGES ───────────────────────────────────────────────────
+fonctionnalite\RealmToggle.lua
+fonctionnalite\Characters.lua
+fonctionnalite\Keystone.lua
+ui\CharactersSettings.lua
