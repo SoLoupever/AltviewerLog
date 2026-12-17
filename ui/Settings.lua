@@ -64,7 +64,7 @@ ns.SettingsUI = { Header = MakeHeader, Checkbox = MakeCheckbox }
 -- Bouton de choix (langue / thème) : doré quand actif
 local function MakeChoice(parent, label, active, onClick)
     local btn = CreateFrame("Button", nil, parent, "BackdropTemplate")
-    btn:SetSize(110, 26)
+    btn:SetSize(130, 26)
     ns.Skin.Button(btn)
     btn._active = active
     ns.Skin.Paint(btn)
@@ -84,29 +84,14 @@ local function MakeChoiceRow(parent, y, labelText, choices)
     lbl:SetText(labelText)
     lbl:SetTextColor(unpack(ns.Theme.textDim))
 
-    local prev
-    for _, c in ipairs(choices) do
-        local b = MakeChoice(parent, c.label, c.active, c.onClick)
-        if prev then
-            b:SetPoint("LEFT", prev, "RIGHT", 8, 0)
-        else
-            b:SetPoint("TOPLEFT", PAD + 170, y)
-        end
-        prev = b
+    local perRow = 3
+    for i, c in ipairs(choices) do
+        local b   = MakeChoice(parent, c.label, c.active, c.onClick)
+        local row = math.floor((i - 1) / perRow)
+        local col = (i - 1) % perRow
+        b:SetPoint("TOPLEFT", PAD + 170 + col * 138, y - row * 30)
     end
-    return y - 34
-end
-
-local function StaticReload()
-    if not StaticPopupDialogs["ALTVIEWER_RELOAD_UI"] then
-        StaticPopupDialogs["ALTVIEWER_RELOAD_UI"] = {
-            text      = ns.L("RELOAD_REQUIRED"),
-            button1   = OKAY, button2 = NO,
-            OnAccept  = ReloadUI,
-            timeout   = 0, whileDead = true, hideOnEscape = true,
-        }
-    end
-    StaticPopup_Show("ALTVIEWER_RELOAD_UI")
+    return y - 34 - math.floor((#choices - 1) / perRow) * 30
 end
 
 -- ── ShowSettings ──────────────────────────────────────────────────
@@ -149,17 +134,6 @@ function ns.ShowSettings()
     sep:SetPoint("TOPLEFT",  card, "TOPLEFT",  PAD, cy)
     sep:SetPoint("TOPRIGHT", card, "TOPRIGHT", -PAD, cy)
     cy = cy - 14
-
-    -- Langue : visible uniquement en mode debug
-    if Settings().debugMode == true then
-        local lang = Settings().lang
-        cy = MakeChoiceRow(card, cy, ns.L("LANG_TITLE"), {
-            { label = ns.L("LANG_NAME_FR"), active = (lang == "frFR"),
-              onClick = function() Settings().lang = "frFR"; StaticReload() end },
-            { label = ns.L("LANG_NAME_EN"), active = (lang == "enUS"),
-              onClick = function() Settings().lang = "enUS"; StaticReload() end },
-        })
-    end
 
     local choices = {}
     for _, key in ipairs(ns.THEME_ORDER) do

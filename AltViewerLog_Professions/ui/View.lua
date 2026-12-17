@@ -9,9 +9,7 @@ end
 
 local function GetProfDisplayName(name)
     if not name then return name end
-    local lang = AltViewerLogDB
-          and AltViewerLogDB.settings
-          and AltViewerLogDB.settings.lang
+    local lang = GetLocale()
     if lang == "enUS" and pluginNs.PROF_EN_NAME then
         local en = pluginNs.PROF_EN_NAME[name]
         if en then return en end

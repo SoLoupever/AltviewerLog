@@ -96,6 +96,6 @@ ns.locales["frFR"] = {
 -- ====================================================
 -- Clés propres à l'Inventaire d'abord, repli sur le noyau sinon.
 function ns.L(key)
-    local t = ns.locales[ns.core.GetLang()] or ns.locales["frFR"]
+    local t = ns.locales[ns.core.GetLang()] or ns.locales["enUS"]
     return t[key] or ns.core.L(key)
 end

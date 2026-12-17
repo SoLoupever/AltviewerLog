@@ -91,8 +91,6 @@ function ns.ShowDiscordDialog()
 
     dlg.title:SetTextColor(unpack(ns.Theme.heading))
 
-    -- Textes relus à chaque ouverture pour suivre un éventuel
-    -- changement de langue en cours de session (AltViewerLogDB.settings.lang).
     dlg.title:SetText(ns.L("BTN_DISCORD"))
     dlg.hintFS:SetText(ns.L("DISCORD_HINT"))
 

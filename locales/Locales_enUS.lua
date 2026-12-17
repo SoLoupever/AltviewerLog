@@ -8,20 +8,16 @@ ns.locales["enUS"] = {
     -- Interface / themes
     UI_TITLE         = "ALTVIEWERLOG",
     UI_AUTHOR        = "By Soloup_ever",
-    LANG_NAME_FR     = "Français",
-    LANG_NAME_EN     = "English",
     THEME_NAME_AVL      = "AltViewerLog",
     THEME_NAME_BLIZZARD = "Blizzard",
 
     SETTINGS_TITLE   = "Settings and Management",
-    LANG_TITLE       = "Addon Language:",
     THEME_TITLE              = "Interface Theme:",
     EXPANSION_FILTER_TITLE   = "Expansion Display",
     EXPANSION_FILTER_TOOLTIP = "Show / hide expansions",
     EXPANSION_SHOW_ALL       = "Show all",
     EXPANSION_HIDE_ALL       = "Hide all",
     EXPANSION_CLOSE          = "Close",
-    RELOAD_REQUIRED  = "UI reload required",
 
     -- Sidebar tabs
     STATS_TITLE      = "Statistics: Playtime per Class (All Realms)",
@@ -110,29 +106,6 @@ ns.locales["enUS"] = {
     CAT_QUETE         = "Quest",
     CAT_AUTRE         = "Other",
 
-    -- Blizzard item categories, translated to the addon language (used when
-    -- it differs from the client; otherwise the WoW API string wins).
-    -- Stable keys per classID / subclass. Not covered → API string fallback.
-    ICAT_0  = "Consumable",
-    ICAT_1  = "Container",
-    ICAT_2  = "Weapon",
-    ICAT_3  = "Gem",
-    ICAT_4  = "Armor",
-    ICAT_5  = "Reagent",
-    ICAT_7  = "Trade Goods",
-    ICAT_8  = "Item Enhancement",
-    ICAT_9  = "Recipe",
-    ICAT_12 = "Quest",
-    ICAT_13 = "Key",
-    ICAT_15 = "Miscellaneous",
-    ICAT_16 = "Glyph",
-    ICAT_19 = "Profession",
-    ICATSUB_4_1 = "Cloth",
-    ICATSUB_4_2 = "Leather",
-    ICATSUB_4_3 = "Mail",
-    ICATSUB_4_4 = "Plate",
-    ICATSUB_4_5 = "Cosmetic",
-    ICATSUB_4_6 = "Shield",
     CAT_ADD           = "Add a category",
     CAT_ADD_TITLE     = "New category name:",
     CAT_ASSIGN        = "Assign to:",

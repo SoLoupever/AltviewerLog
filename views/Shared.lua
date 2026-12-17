@@ -21,24 +21,8 @@ ns.AVL_CAT_CACHE = AVL_CAT_CACHE
 
 local SPLIT_AT_SUBCLASS = { [4]=true, [2]=true }
 local HOUSING_CLASS     = { [20]=true }
-local GetLocale          = GetLocale
 
--- Traduit un libellé de catégorie selon la LANGUE DE L'ADDON, pas celle du
--- client. Les chaînes de l'API WoW (itemType / GetItemClassInfo…) sont
--- toujours renvoyées dans la langue du client : si l'addon est réglé sur
--- une autre langue, le libellé restait dans la langue du client. On passe
--- donc par la table de traduction (clés stables ICAT_<class> /
--- ICATSUB_<class>_<sub>). Quand langue addon == langue client, la chaîne de
--- l'API fait foi (aucune régression, pas de traduction approximative).
-local function AVL_TranslateCat(classID, subClassID, apiStr)
-    local lang = (AltViewerLogDB.settings and AltViewerLogDB.settings.lang) or GetLocale()
-    if lang == GetLocale() and apiStr and apiStr ~= "" then
-        return apiStr
-    end
-    local key = subClassID and ("ICATSUB_%d_%d"):format(classID, subClassID)
-                           or  ("ICAT_%d"):format(classID)
-    local t = ns.L(key)
-    if t ~= key then return t end                 -- ns.L renvoie la clé telle quelle si absente
+local function AVL_CatLabel(apiStr)
     return (apiStr and apiStr ~= "" and apiStr) or ns.L("CAT_AUTRE")
 end
 
@@ -54,17 +38,17 @@ local function AVL_GetBlizzardCategory(itemID)
         key   = "B_"..classID.."_"..subClassID
         local apiStr = (itemSubType and itemSubType ~= "") and itemSubType
                        or ns.GetItemSubClassInfo(classID, subClassID)
-        label = AVL_TranslateCat(classID, subClassID, apiStr)
+        label = AVL_CatLabel(apiStr)
     elseif HOUSING_CLASS[classID] then
         key   = "B_HOUSING"
         local apiStr = (itemType and itemType ~= "") and itemType
                        or ns.GetItemClassInfo(classID)
-        label = AVL_TranslateCat(classID, nil, apiStr)
+        label = AVL_CatLabel(apiStr)
     else
         key   = "B_"..classID
         local apiStr = (itemType and itemType ~= "") and itemType
                        or ns.GetItemClassInfo(classID)
-        label = AVL_TranslateCat(classID, nil, apiStr)
+        label = AVL_CatLabel(apiStr)
     end
 
     local result = { key=key, label=label, classID=classID, subClassID=subClassID, invType=itemEquipLoc }

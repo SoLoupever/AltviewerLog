@@ -40,8 +40,6 @@ pluginNs.locales["frFR"] = {
 -- FONCTION DE TRADUCTION
 -- ====================================================
 function pluginNs.L(key)
-    local lang = (AltViewerLogDB and AltViewerLogDB.settings and AltViewerLogDB.settings.lang)
-                 or GetLocale()
-    local t = pluginNs.locales[lang] or pluginNs.locales["enUS"] or pluginNs.locales["frFR"]
+    local t = pluginNs.locales[GetLocale()] or pluginNs.locales["enUS"] or pluginNs.locales["frFR"]
     return t[key] or key
 end

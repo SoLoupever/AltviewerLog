@@ -10,20 +10,16 @@ ns.locales["frFR"] = {
     -- Interface / thèmes
     UI_TITLE         = "ALTVIEWERLOG",
     UI_AUTHOR        = "By Soloup_ever",
-    LANG_NAME_FR     = "Français",
-    LANG_NAME_EN     = "English",
     THEME_NAME_AVL      = "AltViewerLog",
     THEME_NAME_BLIZZARD = "Blizzard",
 
     SETTINGS_TITLE   = "Paramètres et Gestion",
-    LANG_TITLE       = "Langue de l'addon :",
     THEME_TITLE              = "Thème de l'interface :",
     EXPANSION_FILTER_TITLE   = "Affichage des extensions",
     EXPANSION_FILTER_TOOLTIP = "Afficher / masquer les extensions",
     EXPANSION_SHOW_ALL       = "Tout afficher",
     EXPANSION_HIDE_ALL       = "Tout masquer",
     EXPANSION_CLOSE          = "Fermer",
-    RELOAD_REQUIRED  = "Rechargement de l'interface requis",
 
     -- Onglets sidebar
     STATS_TITLE      = "Statistiques : Temps de jeu par Classe (Tous Serveurs)",
@@ -116,26 +112,6 @@ ns.locales["frFR"] = {
     -- (utilisées quand elle diffère de celle du client ; sinon l'API WoW
     -- fait foi). Clés stables par classID / sous-classe. Non couvert →
     -- repli sur la chaîne de l'API.
-    ICAT_0  = "Consommable",
-    ICAT_1  = "Conteneur",
-    ICAT_2  = "Arme",
-    ICAT_3  = "Gemme",
-    ICAT_4  = "Armure",
-    ICAT_5  = "Composant",
-    ICAT_7  = "Artisanat",
-    ICAT_8  = "Amélioration d'objet",
-    ICAT_9  = "Recette",
-    ICAT_12 = "Quête",
-    ICAT_13 = "Clé",
-    ICAT_15 = "Divers",
-    ICAT_16 = "Glyphe",
-    ICAT_19 = "Métier",
-    ICATSUB_4_1 = "Tissu",
-    ICATSUB_4_2 = "Cuir",
-    ICATSUB_4_3 = "Mailles",
-    ICATSUB_4_4 = "Plaques",
-    ICATSUB_4_5 = "Cosmétique",
-    ICATSUB_4_6 = "Bouclier",
     CAT_ADD           = "Ajouter une catégorie",
     CAT_ADD_TITLE     = "Nom de la nouvelle catégorie :",
     CAT_ASSIGN        = "Assigner à :",
@@ -252,20 +228,14 @@ ns.locales["frFR"] = {
 -- ====================================================
 -- FONCTION DE TRADUCTION
 -- ====================================================
--- GetLocale() est immuable pendant une session : on le cache au chargement.
-local _cachedLocale = GetLocale()
+local LOCALE = GetLocale()
 
--- Langue active : réglage de l'addon, sinon langue du client si supportée.
 function ns.GetLang()
-    if AltViewerLogDB and AltViewerLogDB.settings and AltViewerLogDB.settings.lang then
-        return AltViewerLogDB.settings.lang
-    elseif ns.locales[_cachedLocale] then
-        return _cachedLocale
-    end
-    return "frFR"
+    return LOCALE
 end
 
 function ns.L(key)
-    local tableLangue = ns.locales[ns.GetLang()] or ns.locales["frFR"]
-    return tableLangue[key] or key
+    local enUS = ns.locales.enUS
+    local t = ns.locales[LOCALE] or enUS
+    return t[key] or enUS[key] or key
 end
