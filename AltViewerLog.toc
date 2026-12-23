@@ -55,6 +55,8 @@ ui\Sidebar.lua
 ui\ScrollArea.lua
 ui\Settings.lua
 ui\BottomBar.lua
+ui\Launcher.lua
+ui\Broker.lua
 
 ## ── PERSONNAGES ───────────────────────────────────────────────────
 fonctionnalite\RealmToggle.lua
