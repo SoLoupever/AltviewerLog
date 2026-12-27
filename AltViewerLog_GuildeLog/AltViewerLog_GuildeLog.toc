@@ -3,8 +3,9 @@
 ## Notes: Affichage du coffre de guilde pour AltViewerLog
 ## Author: SoLoup_ever
 ## RequiredDeps: AltViewerLog, ViewerLog
-## Version: 1.0.0
-## IconTexture: Interface\AddOns\AltViewerLog\Logo_Alt.blp
+## Version: 1.4.1
+## IconTexture: Interface\AddOns\AltViewerLog\assets\Logo_Alt.blp
+
 ## AddonCompartmentFunc: AVL_GuildeLog_OnCompartmentClick
 ## AddonCompartmentFuncOnEnter: AVL_GuildeLog_OnCompartmentEnter
 ## AddonCompartmentFuncOnLeave: AVL_GuildeLog_OnCompartmentLeave

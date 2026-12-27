@@ -3,8 +3,8 @@
 ## Notes: Graphique du temps de jeu par classe pour AltViewerLog.
 ## Author: SoLoup_ever
 ## RequiredDeps: AltViewerLog
-## Version: 1.0.0
-## IconTexture: Interface\AddOns\AltViewerLog\Logo_Alt.blp
+## Version: 1.4.1
+## IconTexture: Interface\AddOns\AltViewerLog\assets\Logo_Alt.blp
 
 ## ── LOCALISATION ─────────────────────────────────────────────────
 locales\Locales_frFR.lua

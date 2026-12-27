@@ -2,8 +2,8 @@
 ## Title: AltViewerLog |cffa040ff[Réputations]|r
 ## Notes: Affichage des réputations de tous les personnages pour AltViewerLog
 ## Author: SoLoup_ever
-## Version: 1.0.0
-## IconTexture: Interface\AddOns\AltViewerLog\Logo_Alt.blp
+## Version: 1.4.1
+## IconTexture: Interface\AddOns\AltViewerLog\assets\Logo_Alt.blp
 ## RequiredDeps: AltViewerLog, ViewerLog
 ## OptionalDeps: AltViewerLog_Inventory
 
