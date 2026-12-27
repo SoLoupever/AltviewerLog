@@ -5,7 +5,7 @@ ns.launcher = {
     type    = "launcher",
     label   = "AltViewerLog",
     tocname = addonName,
-    icon    = "Interface\\AddOns\\AltViewerLog\\Logo_Alt.blp",
+    icon    = "Interface\\AddOns\\AltViewerLog\\assets\\Logo_Alt.blp",
     OnClick = function(_, btn)
         if btn == "LeftButton" and ns.ToggleMainFrame then
             ns.ToggleMainFrame()

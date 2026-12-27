@@ -3,7 +3,7 @@
 ## Notes: Noyau AltViewerLog : fenêtre, thèmes, sidebar et services partagés, vue Personnages (les autres vues sont fournies par les dépendances)
 ## Author: SoLoup_ever
 ## Version: 1.0.0
-## IconTexture: Interface\AddOns\AltViewerLog\Logo_Alt.blp
+## IconTexture: Interface\AddOns\AltViewerLog\assets\Logo_Alt.blp
 ## SavedVariables: AltViewerLogDB
 ## Dependencies: ViewerLog
 ## X-Curse-Project-ID:1584601
