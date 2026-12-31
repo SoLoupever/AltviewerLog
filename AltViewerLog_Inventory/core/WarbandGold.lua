@@ -81,7 +81,7 @@ local ev = CreateFrame("Frame")
 ev:RegisterEvent("PLAYER_INTERACTION_MANAGER_FRAME_SHOW")
 ev:RegisterEvent("PLAYER_INTERACTION_MANAGER_FRAME_HIDE")
 ev:SetScript("OnEvent", function(_, event, interactionType)
-    if interactionType ~= Enum.PlayerInteractionType.AccountBank then return end
+    if interactionType ~= Enum.PlayerInteractionType.AccountBanker then return end
     if event == "PLAYER_INTERACTION_MANAGER_FRAME_SHOW" then
         ns.OnWarbandBankOpened()
     else

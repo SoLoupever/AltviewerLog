@@ -241,7 +241,7 @@ end, ns.ShowWarbandBank)
 local ev = CreateFrame("Frame")
 ev:RegisterEvent("PLAYER_INTERACTION_MANAGER_FRAME_HIDE")
 ev:SetScript("OnEvent", function(_, _, interactionType)
-    if interactionType == Enum.PlayerInteractionType.AccountBank
+    if interactionType == Enum.PlayerInteractionType.AccountBanker
     and core.mainFrame and core.mainFrame:IsShown()
     and core.currentView == ns.ShowWarbandBank then
         ns.ShowWarbandBank()
